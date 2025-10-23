@@ -1,0 +1,19 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h2>Equipment Usage Logs</h2>
+<a href="{% url 'usage_log_add' %}" class="btn btn-success mb-3">Add Log</a>
+<table class="table table-bordered">
+  <thead><tr><th>Date</th><th>Equipment</th><th>Surveyor</th><th>Project</th><th>Remarks</th></tr></thead>
+  <tbody>
+  {% for log in logs %}
+    <tr>
+      <td>{{ log.date_used }}</td>
+      <td>{{ log.equipment }}</td>
+      <td>{{ log.surveyor }}</td>
+      <td>{{ log.project }}</td>
+      <td>{{ log.remarks }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

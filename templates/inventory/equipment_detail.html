@@ -1,0 +1,16 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h2>{{ equipment.equipment_id }} - {{ equipment.get_type_display }}</h2>
+<p><strong>Model:</strong> {{ equipment.model }}</p>
+<p><strong>Serial Number:</strong> {{ equipment.serial_number }}</p>
+<p><strong>Purchase Date:</strong> {{ equipment.purchase_date }}</p>
+
+<h4 class="mt-4">Calibration Records</h4>
+<ul>
+{% for cal in equipment.calibrations.all %}
+  <li>{{ cal.calibration_date }} - Next Due: {{ cal.next_due_date }}</li>
+{% empty %}
+  <li>No calibration records yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'inventory/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block page_title %}
+    {% if form.instance.id %}Edit Surveyor{% else %}Add Surveyor{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-success text-white rounded-top-4">
+                    <h4 class="mb-0">
+                        {% if form.instance.id %}
+                            🧭 Edit Surveyor
+                        {% else %}
+                            ➕ Add New Surveyor
+                        {% endif %}
+                    </h4>
+                </div>
+
+                <div class="card-body p-4 bg-light">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-flex justify-content-end mt-4">
+                            <a href="{% url 'surveyor_list' %}" class="btn btn-outline-secondary me-2">
+                                ← Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                💾 Save Surveyor
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

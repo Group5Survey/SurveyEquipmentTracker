@@ -1,0 +1,68 @@
+{% extends 'inventory/base.html' %}
+
+{% block page_title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h2 class="fw-bold">⚙️ Admin Control Panel</h2>
+            <p class="text-muted">Manage survey operations, projects, and equipment from one place.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Projects -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center">
+                    <div class="display-5 text-primary mb-3">🏗️</div>
+                    <h5 class="card-title fw-bold">Projects</h5>
+                    <p class="text-muted small">Add or view active survey projects.</p>
+                    <a href="{% url 'project_list' %}" class="btn btn-outline-primary w-100 mt-2">View Projects</a>
+                    <a href="{% url 'project_create' %}" class="btn btn-primary w-100 mt-2">➕ Add Project</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Surveyors -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center">
+                    <div class="display-5 text-success mb-3">🧭</div>
+                    <h5 class="card-title fw-bold">Surveyors</h5>
+                    <p class="text-muted small">Manage registered field surveyors.</p>
+                    <a href="{% url 'surveyor_list' %}" class="btn btn-outline-success w-100 mt-2">View Surveyors</a>
+                    <a href="{% url 'surveyor_create' %}" class="btn btn-success w-100 mt-2">➕ Add Surveyor</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipment -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center">
+                    <div class="display-5 text-warning mb-3">🧰</div>
+                    <h5 class="card-title fw-bold">Equipment</h5>
+                    <p class="text-muted small">Track, add, and assign equipment.</p>
+                    <a href="{% url 'equipment_list' %}" class="btn btn-outline-warning w-100 mt-2">View Equipment</a>
+                    <a href="{% url 'equipment_add' %}" class="btn btn-warning w-100 mt-2">➕ Add Equipment</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignments -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center">
+                    <div class="display-5 text-info mb-3">🔗</div>
+                    <h5 class="card-title fw-bold">Assignments</h5>
+                    <p class="text-muted small">Assign equipment to surveyors.</p>
+                    <a href="{% url 'equipment_list' %}" class="btn btn-outline-info w-100 mt-2">View Assignments</a>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-info w-100 mt-2 disabled">Coming Soon</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

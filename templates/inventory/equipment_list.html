@@ -1,0 +1,28 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+
+<a class="btn btn-primary" href="{% url 'equipment_add' %}">Add New Equipment</a>
+<h2>Equipment Inventory</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Type</th><th>Model</th><th>Status</th><th>Surveyor</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for eq in equipments %}
+    <tr>
+      <td><a href="{% url 'equipment_detail' eq.pk %}">{{ eq.equipment_id }}</a></td>
+      <td>{{ eq.get_type_display }}</td>
+      <td>{{ eq.model }}</td>
+      <td>{{ eq.is_active|yesno:"Active,Inactive" }}</td>
+      <td>{{ eq.surveyor }}</td>
+      <td>
+        <a href="{% url 'assign_equipment_to_surveyor' eq.id %}" class="btn btn-primary btn-sm">Assign Surveyor</a>
+      
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
